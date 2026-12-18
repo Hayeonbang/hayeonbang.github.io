@@ -28,11 +28,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=5" />
+    <link rel="stylesheet" href="style.css?v=6" />
+    <script defer src="navigation.js"></script>
 </head>
 
 <body>
     <nav class="navbar">
+      <a class="nav-brand" href="index.html">Hayeon Bang</a>
       <div class="nav-left">
         <a href="about.html">About</a>
         <a href="research.html">Research</a>
@@ -48,11 +50,11 @@
     </nav>
 
     <div class="content-wrapper">
-      <h1 class="sr-only">Music - Hayeon Bang</h1>
+      <h1 class="sr-only page-title">Music<span class="sr-only"> - Hayeon Bang</span></h1>
         <!-- Music Tabs -->
         <div class="music-tabs">
-            <button class="music-tab active" data-tab="compositions">Compositions</button>
-            <button class="music-tab" data-tab="singing">Singing</button>
+            <button class="music-tab active" aria-pressed="true" data-tab="compositions">Compositions</button>
+            <button class="music-tab" aria-pressed="false" data-tab="singing">Singing</button>
         </div>
 
         <!-- Compositions Tab -->
@@ -64,14 +66,14 @@
                         <div class="composition-media-item">
                             <div class="video-thumbnail" data-video-id="VgnrHtXRmiY">
                                 <img src="https://img.youtube.com/vi/VgnrHtXRmiY/maxresdefault.jpg" alt="Dialogue in Resonance (2024), performance video" loading="lazy" decoding="async" />
-                                <div class="play-icon">▶</div>
+                                <button type="button" class="play-icon" aria-label="Play Dialogue in Resonance (2024), performance video">▶</button>
                             </div>
                         </div>
                         <div class="composition-media-item">
-                            <div class="score-preview" data-modal-type="image">
+                            <button type="button" class="score-preview" data-modal-type="image" aria-haspopup="dialog">
                                 <img src="./components/music/dialogue-thumb.webp" data-full="./components/music/dialogue.webp" alt="Dialogue in Resonance (2024), score excerpt"
                                     loading="lazy" decoding="async" />
-                            </div>
+                            </button>
                         </div>
                     </div>
                     <h3 class="composition-title">Dialogue in Resonance</h3>
@@ -83,14 +85,14 @@
                         <div class="composition-media-item">
                             <div class="video-thumbnail" data-video-id="rrEqM6qeSMk">
                                 <img src="https://img.youtube.com/vi/rrEqM6qeSMk/maxresdefault.jpg" alt="Rhapsody in the Dream (2019), performance video" loading="lazy" decoding="async" />
-                                <div class="play-icon">▶</div>
+                                <button type="button" class="play-icon" aria-label="Play Rhapsody in the Dream (2019), performance video">▶</button>
                             </div>
                         </div>
                         <div class="composition-media-item">
-                            <div class="score-preview" data-modal-type="image">
+                            <button type="button" class="score-preview" data-modal-type="image" aria-haspopup="dialog">
                                 <img src="./components/music/rhapsody-thumb.webp" data-full="./components/music/rhapsody.webp" alt="Rhapsody in the Dream (2019), score excerpt"
                                     loading="lazy" decoding="async" />
-                            </div>
+                            </button>
                         </div>
                     </div>
                     <h3 class="composition-title">Rhapsody in the Dream</h3>
@@ -104,14 +106,14 @@
                         <div class="composition-media-item">
                             <div class="video-thumbnail" data-video-id="IQbudw5JEf4">
                                 <img src="https://img.youtube.com/vi/IQbudw5JEf4/hqdefault.jpg" alt="Stairway to ? (2018), performance video" loading="lazy" decoding="async" />
-                                <div class="play-icon">▶</div>
+                                <button type="button" class="play-icon" aria-label="Play Stairway to ? (2018), performance video">▶</button>
                             </div>
                         </div>
                         <div class="composition-media-item">
-                            <div class="score-preview" data-modal-type="image">
+                            <button type="button" class="score-preview" data-modal-type="image" aria-haspopup="dialog">
                                 <img src="./components/music/stairway-thumb.webp" data-full="./components/music/stairway.webp" alt="Stairway to ? (2018), score excerpt"
                                     loading="lazy" decoding="async" />
-                            </div>
+                            </button>
                         </div>
                     </div>
                     <h3 class="composition-title">Stairway to ?</h3>
@@ -122,18 +124,18 @@
                     <div class="composition-media-row">
                         <div class="composition-media-item">
                             <div class="video-thumbnail" data-video-id="CeplDEbCQ4M">
-                                <img src="https://img.youtube.com/vi/CeplDEbCQ4M/hqdefault.jpg" alt="이방인 (L'Etranger) (2017), performance video" loading="lazy" decoding="async" />
-                                <div class="play-icon">▶</div>
+                                <img src="https://img.youtube.com/vi/CeplDEbCQ4M/hqdefault.jpg" alt="이방인 (L'Etranger) (2017), performance video" loading="lazy" decoding="async" />
+                                <button type="button" class="play-icon" aria-label="Play 이방인 (L'Etranger) (2017), performance video">▶</button>
                             </div>
                         </div>
                         <div class="composition-media-item">
-                            <div class="score-preview" data-modal-type="image">
-                                <img src="./components/music/letranger-thumb.webp" data-full="./components/music/letranger.webp" alt="이방인 (L'Etranger) (2017), score excerpt"
+                            <button type="button" class="score-preview" data-modal-type="image" aria-haspopup="dialog">
+                                <img src="./components/music/letranger-thumb.webp" data-full="./components/music/letranger.webp" alt="이방인 (L'Etranger) (2017), score excerpt"
                                     loading="lazy" decoding="async" />
-                            </div>
+                            </button>
                         </div>
                     </div>
-                    <h3 class="composition-title">이방인 ('L'Etranger')</h3>
+                    <h3 class="composition-title">이방인 ('L'Etranger')</h3>
                     <p class="composition-info">2017 | for Cello and Piano</p>
                 </div>
 
@@ -142,14 +144,14 @@
                         <div class="composition-media-item">
                             <div class="video-thumbnail" data-video-id="KFCcpSATC3I">
                                 <img src="https://img.youtube.com/vi/KFCcpSATC3I/hqdefault.jpg" alt="5 Variations on a Theme of Scriabin (2016), performance video" loading="lazy" decoding="async" />
-                                <div class="play-icon">▶</div>
+                                <button type="button" class="play-icon" aria-label="Play 5 Variations on a Theme of Scriabin (2016), performance video">▶</button>
                             </div>
                         </div>
                         <div class="composition-media-item">
-                            <div class="score-preview" data-modal-type="image">
+                            <button type="button" class="score-preview" data-modal-type="image" aria-haspopup="dialog">
                                 <img src="./components/music/scriabin-thumb.webp" data-full="./components/music/scriabin.webp" alt="5 Variations on a Theme of Scriabin (2016), score excerpt"
                                     loading="lazy" decoding="async" />
-                            </div>
+                            </button>
                         </div>
                     </div>
                     <h3 class="composition-title">5 Variations on a Theme of Scriabin</h3>
@@ -165,7 +167,7 @@
                 <div class="video-only-card">
                     <div class="video-thumbnail" data-video-id="APRR4uk5UuM">
                         <img src="https://img.youtube.com/vi/APRR4uk5UuM/hqdefault.jpg" alt="Love on Top, ISMIR 2025 Jam Session (2025), singing video" loading="lazy" decoding="async" />
-                        <div class="play-icon">▶</div>
+                        <button type="button" class="play-icon" aria-label="Play Love on Top, ISMIR 2025 Jam Session (2025), singing video">▶</button>
                     </div>
                     <h3 class="video-only-title">Love on Top</h3>
                     <p class="video-only-subtitle">2025 | ISMIR 2025 Jam Session</p>
@@ -174,7 +176,7 @@
                 <div class="video-only-card">
                     <div class="video-thumbnail" data-video-id="93OKp_uuukY">
                         <img src="https://img.youtube.com/vi/93OKp_uuukY/hqdefault.jpg" alt="You raise me up, Sumi Jo Hall Naming Ceremony (2024), singing video" loading="lazy" decoding="async" />
-                        <div class="play-icon">▶</div>
+                        <button type="button" class="play-icon" aria-label="Play You raise me up, Sumi Jo Hall Naming Ceremony (2024), singing video">▶</button>
                     </div>
                     <h3 class="video-only-title">You raise me up</h3>
                     <p class="video-only-subtitle">2024 | Sumi Jo Hall Naming Ceremony</p>
@@ -183,7 +185,7 @@
                 <div class="video-only-card">
                     <div class="video-thumbnail" data-video-id="lR1LNoJ_OXs">
                         <img src="https://img.youtube.com/vi/lR1LNoJ_OXs/hqdefault.jpg" alt="Kazabue (On Days When The Wind Stays), Sumi Jo Talk Concert (2024), singing video" loading="lazy" decoding="async" />
-                        <div class="play-icon">▶</div>
+                        <button type="button" class="play-icon" aria-label="Play Kazabue (On Days When The Wind Stays), Sumi Jo Talk Concert (2024), singing video">▶</button>
                     </div>
                     <h3 class="video-only-title">Kazabue (On Days When The Wind Stays)</h3>
                     <p class="video-only-subtitle">2024 | Sumi Jo Talk Concert</p>
@@ -195,17 +197,17 @@
     </div>
 
     <!-- Modal for enlarged content -->
-    <div id="mediaModal" class="media-modal">
+    <div id="mediaModal" class="media-modal" role="dialog" aria-modal="true" aria-label="Score">
         <div class="modal-overlay"></div>
         <div class="modal-content">
-            <button class="modal-close">&times;</button>
+            <button class="modal-close" aria-label="Close score">&times;</button>
             <div class="modal-body">
                 <!-- Content will be dynamically inserted here -->
             </div>
         </div>
     </div>
 
-    <script src="music.js?v=2"></script>
+    <script src="music.js?v=3"></script>
 </body>
 
 </html>

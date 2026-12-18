@@ -31,7 +31,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;700&display=swap" rel="stylesheet" />
   <!-- The home photo is a CSS background, so ask for it before the stylesheet is parsed -->
   <link rel="preload" as="image" href="./components/profile.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
+  <script defer src="navigation.js"></script>
   <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -86,14 +87,25 @@
 </head>
 
 <body>
-  <div class="container-home">
-    <div class="text-block-home" onclick="window.location.href='about.html'" style="cursor: pointer;">
-      <h1 class="name-home"><a href="about.html">Hayeon Bang</a></h1>
-      <p class="role-home">Researcher, Composer</p>
-      <a href="mailto:hayeonbang@kaist.ac.kr" class="email-home"
-        onclick="event.stopPropagation()">hayeonbang@kaist.ac.kr</a>
+  <nav class="navbar home-nav" aria-label="Main">
+    <h1><a class="nav-brand" href="index.html" aria-current="page">Hayeon Bang</a></h1>
+    <div class="nav-left">
+      <a href="about.html">About</a>
+      <a href="research.html">Research</a>
+      <a href="projects.html">Projects</a>
+      <a href="music.html">Music</a>
+      <a href="experiences.html">Experiences</a>
+    </div>
+  </nav>
+  <main class="container-home">
+    <div class="text-block-home">
+      <a class="identity-home" href="about.html">
+        <h1 class="name-home">Hayeon Bang</h1>
+        <p class="role-home">Researcher, Composer</p>
+      </a>
+      <a href="mailto:hayeonbang@kaist.ac.kr" class="email-home">hayeonbang@kaist.ac.kr</a>
 
-      <div class="social-icons-home" onclick="event.stopPropagation()">
+      <div class="social-icons-home">
         <a href="https://www.linkedin.com/in/hayeon-bang-836a952a0/" target="_blank" rel="noopener noreferrer"
           class="social-icon-home" aria-label="LinkedIn">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
@@ -123,9 +135,11 @@
           </svg>
         </a>
       </div>
+
+      <a class="home-about" href="about.html">About me <span aria-hidden="true">→</span></a>
     </div>
     <a href="about.html" class="image-home" aria-label="About Hayeon Bang"></a>
-  </div>
+  </main>
 </body>
 
 </html>

@@ -1,5 +1,7 @@
 /* Side Panel Styles */
 .side-panel {
+    visibility: hidden;
+    transition: visibility 0s 0.3s;
     position: fixed;
     top: 0;
     right: 0;
@@ -10,6 +12,8 @@
 }
 
 .side-panel.active {
+    visibility: visible;
+    transition-delay: 0s;
     pointer-events: auto;
 }
 
@@ -248,26 +252,55 @@
     transform: translateX(4px);
 }
 
-/* Mobile responsiveness */
-@media (max-width: 768px) {
+/* Keep panel controls above the embedded page, clear of its navigation. */
+@media (max-width: 768px), (max-width: 920px) and (max-height: 520px) {
     .side-panel-content {
         width: 100%;
-        max-width: 100%;
+        max-width: none;
+        overscroll-behavior: contain;
+    }
+
+    .side-panel-close {
+        top: 8px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+        background: white;
     }
 
     .side-panel-body {
-        padding: 60px 30px;
+        padding: 60px var(--gutter) 36px;
+    }
+
+    .side-panel-body.panel-body-iframe {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .panel-external-btn {
+        position: static;
+        align-self: flex-start;
+        flex: none;
+        height: var(--bar-height);
+        padding: 0 var(--gutter);
+        background: white;
+        color: #333;
+    }
+
+    .panel-iframe-wrapper.full-height {
+        flex: 1;
+        min-height: 0;
+        height: auto;
+        border-top: 1px solid #e5e5e5;
     }
 
     .panel-content h3 {
-        font-size: 20px;
+        font-size: 19px;
+        line-height: 1.45;
     }
 
     .panel-content p {
-        font-size: 15px;
-    }
-
-    .panel-iframe-wrapper {
-        height: calc(100vh - 180px);
+        font-size: 14px;
     }
 }

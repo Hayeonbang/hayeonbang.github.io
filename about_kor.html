@@ -32,8 +32,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
-  <link rel="stylesheet" href="side-panel.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=10" />
+  <script defer src="navigation.js"></script>
+  <link rel="stylesheet" href="side-panel.css?v=3" />
   <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -89,6 +90,7 @@
 
 <body class="lang-ko">
   <nav class="navbar">
+    <a class="nav-brand" href="index.html">Hayeon Bang</a>
     <div class="nav-left">
       <a href="about_kor.html" class="active" aria-current="page">About</a>
       <a href="research.html">Research</a>
@@ -117,13 +119,14 @@
         <h1 class="name-about">방하연</h1>
         <p class="description-about">
           저는 연세대학교에서 작곡을 전공한 뒤, 지금은 KAIST 문화기술대학원에서 음악 AI(Music Information Retrieval) 분야를
-          연구하고 있습니다. 음악과 기술을 잇는 데 관심이 많아
+          연구하고 있습니다.
+          <span class="bio-paragraph">음악과 기술을 잇는 데 관심이 많아
           <strong><a href="research.html" class="keyword-link no-underline">음악 교육을 돕는 AI</a></strong>,
           <strong><a href="research.html" class="keyword-link no-underline">멀티모달 음악 표현</a></strong>,
           <strong><a href="projects.html" class="keyword-link no-underline">사람과 AI의 음악적 상호작용</a></strong>,
-          <strong><a href="projects.html" class="keyword-link no-underline">AI와 함께하는 음악 창작</a></strong>을 연구하고 있습니다.
-          현재 KAIST <a href="https://mac.kaist.ac.kr/" target="_blank" rel="noopener noreferrer">Music and Audio Computing
-          Lab</a>에서 박사과정을 밟고 있습니다.
+          <strong><a href="projects.html" class="keyword-link no-underline">AI와 함께하는 음악 창작</a></strong>을 연구하고 있습니다.</span>
+          <span class="bio-paragraph">현재 KAIST <a href="https://mac.kaist.ac.kr/" target="_blank" rel="noopener noreferrer">Music and Audio Computing
+          Lab</a>에서 박사과정을 밟고 있습니다.</span>
         </p>
         <div class="about-actions">
           <a href="./components/CV_HayeonBang.pdf" target="_blank" rel="noopener noreferrer" class="button-about">CV</a>
@@ -224,7 +227,7 @@
   <div id="sidePanel" class="side-panel">
     <div class="side-panel-overlay"></div>
     <div class="side-panel-content">
-      <button class="side-panel-close">&times;</button>
+      <button class="side-panel-close" aria-label="닫기">&times;</button>
       <div class="side-panel-body">
         <!-- Content will be dynamically inserted here -->
       </div>

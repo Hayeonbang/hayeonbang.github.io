@@ -1,0 +1,142 @@
+/* Shared reading layout for the three project detail pages. */
+.project-header {
+  margin-top: 30px;
+  padding: 0 var(--gutter);
+  text-wrap: balance;
+}
+
+.project-kicker,
+.project-meta,
+.project-link {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.project-title {
+  margin: 8px 0;
+  font-size: 26px;
+  line-height: 1.25;
+}
+
+.project-subtitle {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.project-body {
+  padding: 28px var(--gutter) 44px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.project-section,
+.video-container {
+  margin: 32px 0 0;
+}
+
+.project-body p {
+  text-wrap: pretty;
+}
+
+.video-container:first-child {
+  margin-top: 0;
+}
+
+.video-container iframe {
+  display: block;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.section-title,
+.fs-press-title,
+.contribution-heading,
+.artist-card h3,
+.work-spotlight h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+
+.contribution-panel,
+.artist-card,
+.work-spotlight {
+  padding: 18px;
+  gap: 12px;
+}
+
+.overview-grid {
+  gap: 0;
+}
+
+.program-item,
+.press-list li {
+  grid-template-columns: 1fr;
+  gap: 2px;
+  padding: 10px 0;
+}
+
+.program-title,
+.creative-process,
+.creative-process summary {
+  font-size: 14px;
+}
+
+.press-list li,
+.artist-affiliation,
+.contribution-subheading,
+.program-credit {
+  font-size: 13px;
+}
+
+.tech-tag,
+.media-figure figcaption,
+.hero-figure figcaption {
+  font-size: 12px;
+}
+
+.creative-process {
+  margin: 24px auto;
+  padding: 0;
+}
+
+.project-images {
+  margin: 24px auto;
+}
+
+.media-figure img,
+.photo-dump img {
+  box-sizing: border-box;
+}
+
+.image-lightbox {
+  padding: 10px;
+}
+
+.lightbox-image {
+  max-height: calc(100dvh - 120px);
+}
+
+.lightbox-close {
+  top: 10px;
+  right: 10px;
+  width: 42px;
+  height: 42px;
+}
+
+@media (max-width: 520px) {
+  .media-grid {
+    grid-template-columns: 1fr 1.6fr;
+    gap: 10px;
+  }
+
+  .photo-dump {
+    column-gap: 8px;
+  }
+
+  .photo-dump img {
+    margin-bottom: 8px;
+  }
+}

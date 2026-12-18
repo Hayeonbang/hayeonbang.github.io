@@ -32,11 +32,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
+  <script defer src="navigation.js"></script>
 </head>
 
 <body class="lang-ko">
   <nav class="navbar">
+    <a class="nav-brand" href="index.html">Hayeon Bang</a>
     <div class="nav-left">
       <a href="about_kor.html">About</a>
       <a href="research.html">Research</a>
@@ -57,9 +59,9 @@
   </nav>
 
   <div class="section-wrapper">
-    <h1 class="sr-only">경력 - 방하연</h1>
+    <h1 class="sr-only page-title">경력<span class="sr-only"> - 방하연</span></h1>
     <div class="section">
-      <div class="section-title collapsible" onclick="toggleSection(this)">학력</div>
+      <button type="button" class="section-title collapsible" aria-expanded="true" onclick="toggleSection(this)">학력</button>
       <div class="section-content">
         <div class="experience-block">
           <div class="experience-left">
@@ -89,7 +91,7 @@
     </div>
 
     <div class="section">
-      <div class="section-title collapsible" onclick="toggleSection(this)">주요 연구 과제</div>
+      <button type="button" class="section-title collapsible" aria-expanded="true" onclick="toggleSection(this)">주요 연구 과제</button>
       <div class="section-content">
         <div class="experience-block">
           <div class="experience-left">
@@ -130,7 +132,7 @@
     </div>
 
     <div class="section">
-      <div class="section-title collapsible" onclick="toggleSection(this)">프로젝트</div>
+      <button type="button" class="section-title collapsible" aria-expanded="true" onclick="toggleSection(this)">프로젝트</button>
       <div class="section-content">
         <div class="experience-block">
           <div class="experience-left">
@@ -163,7 +165,7 @@
     </div>
 
     <div class="section">
-      <div class="section-title collapsible" onclick="toggleSection(this)">수상</div>
+      <button type="button" class="section-title collapsible" aria-expanded="true" onclick="toggleSection(this)">수상</button>
       <div class="section-content">
         <div class="award-list">
           <div class="award-row">
@@ -189,7 +191,7 @@
     </div>
 
     <div class="section">
-      <div class="section-title collapsible" onclick="toggleSection(this)">음악 활동</div>
+      <button type="button" class="section-title collapsible" aria-expanded="true" onclick="toggleSection(this)">음악 활동</button>
       <div class="section-content">
         <div class="experience-block">
           <div class="experience-left">
@@ -225,7 +227,7 @@
     </div>
 
     <div class="section">
-      <div class="section-title collapsible" onclick="toggleSection(this)">강의 경력</div>
+      <button type="button" class="section-title collapsible" aria-expanded="true" onclick="toggleSection(this)">강의 경력</button>
       <div class="section-content">
         <div class="experience-block">
           <div class="experience-left">
@@ -290,8 +292,8 @@
   <script>
     function toggleSection(title) {
       const content = title.nextElementSibling;
-      content.classList.toggle('collapsed');
-      title.classList.toggle('collapsed-title');
+      const collapsed = content.classList.toggle('collapsed');
+      title.setAttribute('aria-expanded', String(!collapsed));
     }
   </script>
 </body>

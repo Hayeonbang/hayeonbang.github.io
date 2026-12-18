@@ -14,12 +14,13 @@ const tabContents = document.querySelectorAll('.tab-content');
 
 tabs.forEach(tab => {
     tab.addEventListener('click', () => {
-        // Remove active class from all tabs and contents
-        tabs.forEach(t => t.classList.remove('active'));
+        if (tab.classList.contains('active')) return;
+        stopVideo();
+        tabs.forEach(t => {
+            t.classList.toggle('active', t === tab);
+            t.setAttribute('aria-pressed', String(t === tab));
+        });
         tabContents.forEach(content => content.classList.remove('active'));
-
-        // Add active class to clicked tab
-        tab.classList.add('active');
 
         // Show corresponding content
         const tabId = tab.getAttribute('data-tab');
@@ -33,25 +34,29 @@ const modalBody = modal.querySelector('.modal-body');
 const modalClose = modal.querySelector('.modal-close');
 const modalOverlay = modal.querySelector('.modal-overlay');
 
-// Inline video playback for video thumbnails
+// Restore the thumbnail when switching videos or tabs.
+function stopVideo() {
+    const playing = document.querySelector('.video-thumbnail.playing');
+    if (!playing) return;
+    playing.querySelector('iframe').remove();
+    playing.classList.remove('playing');
+}
+
 document.querySelectorAll('.video-thumbnail').forEach(element => {
-    element.addEventListener('click', function () {
-        // Don't do anything if already playing
-        if (this.classList.contains('playing')) return;
-
-        const videoId = this.getAttribute('data-video-id');
-
-        // Replace thumbnail with iframe
-        this.innerHTML = `
-      <iframe src="https://www.youtube.com/embed/${videoId}?autoplay=1" 
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-        allowfullscreen></iframe>
-    `;
-        this.classList.add('playing');
+    element.addEventListener('click', () => {
+        if (element.classList.contains('playing')) return;
+        stopVideo();
+        const player = document.createElement('iframe');
+        player.src = `https://www.youtube.com/embed/${element.dataset.videoId}?autoplay=1&playsinline=1`;
+        player.title = element.querySelector('img').alt;
+        player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        player.allowFullscreen = true;
+        element.classList.add('playing');
+        element.append(player);
     });
 });
 
+let openScore;
 // Open modal for images (scores)
 document.querySelectorAll('[data-modal-type="image"]').forEach(element => {
     element.addEventListener('click', function () {
@@ -65,7 +70,9 @@ document.querySelectorAll('[data-modal-type="image"]').forEach(element => {
         <img src="${imgSrc}" alt="${imgAlt}" />
       </div>
     `;
+        openScore = element;
         modal.classList.add('active');
+        modalClose.focus();
         document.body.style.overflow = 'hidden';
     });
 });
@@ -74,10 +81,8 @@ document.querySelectorAll('[data-modal-type="image"]').forEach(element => {
 function closeModal() {
     modal.classList.remove('active');
     document.body.style.overflow = '';
-    // Clear modal content after animation
-    setTimeout(() => {
-        modalBody.innerHTML = '';
-    }, 300);
+    modalBody.replaceChildren();
+    openScore.focus({ preventScroll: true });
 }
 
 modalClose.addEventListener('click', closeModal);

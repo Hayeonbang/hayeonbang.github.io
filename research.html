@@ -28,7 +28,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=9" />
+  <script defer src="navigation.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -258,6 +259,7 @@
 
 <body>
   <nav class="navbar">
+    <a class="nav-brand" href="index.html">Hayeon Bang</a>
     <div class="nav-left">
       <a href="about.html">About</a>
       <a href="research.html" class="active" aria-current="page">Research</a>
@@ -272,7 +274,7 @@
     </div>
   </nav>
   <div class="content-wrapper">
-    <h1 class="sr-only">Research - Hayeon Bang</h1>
+    <h1 class="sr-only page-title">Research<span class="sr-only"> - Hayeon Bang</span></h1>
     <div class="research-wrapper">
       <div class="research-item" id="pitchin" onclick="window.location.href='https://hayeonbang.github.io/PitchIn/'">
         <img src="./components/research/pitchin.webp" class="research-img"

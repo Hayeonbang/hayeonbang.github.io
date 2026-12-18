@@ -26,7 +26,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
+  <script defer src="navigation.js"></script>
   <style>
     body {
       margin: 0;
@@ -124,6 +125,20 @@
       object-fit: cover;
       min-width: 0; /* flex-item overflow 방지 */
     }
+    .creative-process {
+      margin: 60px auto;
+      max-width: 1200px;
+      padding: 0 20px;
+      font-size: 1.05rem;
+    }
+
+    .creative-process summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 1em;
+    }
+
     .project-toggle-section {
       max-width: 900px;
       margin: 60px auto;
@@ -150,22 +165,6 @@
       background: #f1f1f1;
     }
 
-    @media (max-width: 768px) {
-      .project-title {
-        font-size: 2rem;
-      }
-
-      .project-body {
-        padding: 40px 20px;
-        font-size: 1rem;
-      }
-
-      .video-container iframe {
-        height: 240px;
-      }
-
-      
-    }
     /* Press links, in the same style as the Jazz AI Lounge page */
     .fs-press {
       max-width: 1200px;
@@ -211,16 +210,12 @@
       text-decoration-color: #333;
     }
 
-    @media (max-width: 768px) {
-      .press-list li {
-        grid-template-columns: 1fr;
-        gap: 2px;
-      }
-    }
   </style>
+  <link rel="stylesheet" href="project-mobile.css" media="(max-width: 768px), (max-width: 920px) and (max-height: 520px)" />
 </head>
 <body>
   <nav class="navbar">
+    <a class="nav-brand" href="index.html">Hayeon Bang</a>
     <div class="nav-left">
       <a href="about.html">About</a>
       <a href="research.html">Research</a>
@@ -263,8 +258,8 @@
 
       <p><strong>I led the overall creative direction of <em>Four Seasons 2050 – Daejeon</em>,</strong> overseeing the data-driven composition and arrangement process. This included mapping climate projection data to musical parameters, generating materials using AI models such as ChatGPT and MusicGen, and shaping them into a cohesive musical structure.</p>
 
-      <details style="margin: 60px auto; max-width: 1200px; padding: 0 20px; font-size: 1.05rem; line-height: 1.8;">
-        <summary style="cursor: pointer; font-weight: 600; font-size: 1.1rem; margin-bottom: 1em;">
+      <details class="creative-process">
+        <summary>
           View Creative Process
         </summary>
       
