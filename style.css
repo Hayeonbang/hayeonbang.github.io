@@ -1718,6 +1718,15 @@ body {
   }
 
   /* Projects */
+  .works-category {
+    margin-top: 26px;
+    font-size: 18px;
+  }
+
+  .works-category + .works-grid {
+    margin-top: 18px;
+  }
+
   .works-grid {
     grid-template-columns: 1fr;
     gap: 36px;

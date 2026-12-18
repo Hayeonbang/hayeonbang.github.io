@@ -1,4 +1,4 @@
-/* Shared reading layout for the three project detail pages. */
+/* Shared reading layout for project detail pages. */
 .project-header {
   margin-top: 30px;
   padding: 0 var(--gutter);
@@ -42,6 +42,10 @@
 
 .video-container:first-child {
   margin-top: 0;
+}
+
+.video-container + .paper-links {
+  margin-top: 10px;
 }
 
 .video-container iframe {
